@@ -117,7 +117,8 @@ function _generate_island_names()
     return selected
 end
 
-function island_name_get(island)
+function island_name_get(island_id)
+
     if #g_island_name_selection == 0 then
         local st, ret = pcall(function()
             return _generate_island_names()
@@ -128,14 +129,17 @@ function island_name_get(island)
             g_island_name_selection = ret
         end
         if #g_island_name_selection > 0 then
-            return string.upper(g_island_name_selection[island:get_id()])
+            return string.upper(g_island_name_selection[island_id])
         end
     end
 
-    return string.upper(g_island_names[island:get_id()])
+    return string.upper(g_island_names[island_id])
 end
 
-g_override_get_tile_name = island_name_get
+
+g_override_get_tile_name = function(tile_id)
+    return island_name_get(tile_id)
+end
 
 if g_rev_major == nil or g_rev_minor < 4 then
 	-- revolution is not installed, tell the user
