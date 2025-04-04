@@ -7,10 +7,12 @@ g_island_names = {
   "Grumm",
   "Estoni",
   "Cambria",
-  "Tika",
+  "Tixa",
   "Alma",
   "Balime",
-  "Meduna"
+  "Meduna", 
+  "Orta",
+  "Arulco"
 }
 
 -- we will generate a pseudo random set of island names on-load
